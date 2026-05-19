@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #f9f6fa;
+  --color-surface-dim: #f1ecf4;
+  --color-surface-bright: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #ffffff;
+  --color-surface-container: #f5f0f7;
+  --color-surface-container-high: #efe9f1;
+  --color-surface-container-highest: #e9e2ec;
+  --color-on-surface: #3b1a52;
+  --color-on-surface-variant: rgba(59, 26, 82, 0.7);
+  --color-inverse-surface: #3b1a52;
+  --color-inverse-on-surface: #ffffff;
+  --color-outline: rgba(59, 26, 82, 0.15);
+  --color-outline-variant: rgba(59, 26, 82, 0.08);
+  --color-surface-tint: #3b1a52;
+  --color-primary: #3b1a52;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #3b1a52;
+  --color-on-primary-container: #ffffff;
+  --color-inverse-primary: #ffffff;
+  --color-secondary: #c69c6d;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: rgba(198, 156, 109, 0.15);
+  --color-on-secondary-container: #c69c6d;
+  --color-tertiary: #c69c6d;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: rgba(198, 156, 109, 0.15);
+  --color-on-tertiary-container: #c69c6d;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-primary-fixed: #efe9f1;
+  --color-primary-fixed-dim: #e9e2ec;
+  --color-on-primary-fixed: #3b1a52;
+  --color-on-primary-fixed-variant: #3b1a52;
+  --color-secondary-fixed: #efe9f1;
+  --color-secondary-fixed-dim: #e9e2ec;
+  --color-on-secondary-fixed: #3b1a52;
+  --color-on-secondary-fixed-variant: #3b1a52;
+  --color-tertiary-fixed: #efe9f1;
+  --color-tertiary-fixed-dim: #e9e2ec;
+  --color-on-tertiary-fixed: #3b1a52;
+  --color-on-tertiary-fixed-variant: #3b1a52;
+  --color-background: #f9f6fa;
+  --color-on-background: #3b1a52;
+
+  --font-headline: 'Playfair Display', serif;
+  --font-editorial: 'Playfair Display', serif;
+  --font-body: 'Playfair Display', serif;
+  --font-ui: 'Inter', sans-serif;
+  --font-calligraphic: 'Playfair Display', serif;
+
+  --spacing-unit: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 32px;
+  --spacing-lg: 64px;
+  --spacing-xl: 128px;
+  --spacing-container: 24px;
+  --spacing-gutter: 16px;
+  
+  --radius-sm: 0.25rem;
+  --radius-DEFAULT: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(26, 26, 26, 0.05);
+}
