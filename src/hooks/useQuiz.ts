@@ -1,6 +1,7 @@
-import { useState, useEffect, useCallback } from 'react';
-import { QUIZ_QUESTIONS } from '../data/questions';
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { QUIZ_QUESTIONS, IMG_FEMALE, IMG_MALE } from '../data/questions';
 import { calculateProfile, calculateScorePercent } from '../data/scoring';
+import { adjustGender } from '../utils/gender';
 import type { QuizAnswers, ProfileId } from '../types/quiz';
 
 export function useQuiz() {
@@ -18,18 +19,50 @@ export function useQuiz() {
   const isSalesStep    = step === totalQuestions + 3;
 
   const currentQuestionIdx = step - 1;
-  const currentQuestion = QUIZ_QUESTIONS[currentQuestionIdx] ?? null;
+  const rawQuestion = QUIZ_QUESTIONS[currentQuestionIdx] ?? null;
+
+  const currentQuestion = useMemo(() => {
+    if (!rawQuestion) return null;
+    const gender = answers.gender;
+
+    let q = {
+      ...rawQuestion,
+      headline: adjustGender(rawQuestion.headline, gender),
+      subtext: adjustGender(rawQuestion.subtext, gender),
+      spinStatDesc: adjustGender(rawQuestion.spinStatDesc, gender),
+      spinBody: adjustGender(rawQuestion.spinBody, gender),
+      options: rawQuestion.options?.map((opt) => ({
+        ...opt,
+        label: adjustGender(opt.label, gender),
+        subtext: adjustGender(opt.subtext, gender),
+      })),
+    };
+
+    if (q.id === 'role' && gender) {
+      const isMale = gender === 'homem';
+      const images = isMale ? IMG_MALE : IMG_FEMALE;
+      q.options = q.options?.map((opt) => {
+        if (opt.value === 'lideranca') return { ...opt, image: images.roleLider };
+        if (opt.value === 'aulas') return { ...opt, image: images.roleAulas };
+        if (opt.value === 'liberal') return { ...opt, image: images.roleEspecialista };
+        if (opt.value === 'carreira') return { ...opt, image: images.roleCarreira };
+        return opt;
+      });
+    }
+
+    return q;
+  }, [rawQuestion, answers.gender]);
 
   const getHeadline = useCallback(
-    (headline: string) => headline.replace('{name}', answers.name ?? 'você'),
-    [answers.name],
+    (headline: string) => adjustGender(headline.replace('{name}', answers.name ?? 'você'), answers.gender),
+    [answers.name, answers.gender],
   );
 
   const nextStep   = useCallback(() => setStep((s) => s + 1), []);
   const prevStep   = useCallback(() => setStep((s) => (s > 1 ? s - 1 : s)), []);
   const goToSales  = useCallback(() => setStep(totalQuestions + 3), [totalQuestions]);
   const reset      = useCallback(() => {
-    setStep(0); setAnswers({}); setLoadingIndex(0);
+    setStep(0); setAnswers({});
     setDiagnosedProfile(null); setScorePercent(0);
   }, []);
 

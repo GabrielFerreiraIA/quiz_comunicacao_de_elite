@@ -22,12 +22,27 @@ function renderHighlightedHeadline(text: string, keywords?: string[]): ReactNode
   });
 }
 
+function renderFormattedText(text: string): ReactNode {
+  if (!text) return null;
+  const parts = text.split(/(\*\*.*?\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={i} className="font-bold text-error">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part;
+  });
+}
+
 const SPIN_GRADIENT = 'linear-gradient(160deg, #120620 0%, #2d1248 40%, #4a1d6e 75%, #5f2580 100%)';
 
 const pageVariants = {
   initial: { opacity: 0, x: 20 },
-  animate: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
-  exit: { opacity: 0, x: -20, transition: { duration: 0.3, ease: 'easeIn' } },
+  animate: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as any } },
+  exit: { opacity: 0, x: -20, transition: { duration: 0.3, ease: 'easeIn' as any } },
 };
 
 interface QuizQuestionProps {
@@ -1063,7 +1078,7 @@ export function QuizQuestion({
           </h2>
           {question.subtext ? (
             <p className="font-ui text-[11px] text-on-surface-variant mt-2.5 max-w-[92%] text-center leading-relaxed">
-              {question.subtext}
+              {renderFormattedText(question.subtext)}
             </p>
           ) : (
             <p className="font-ui text-[10px] text-on-surface-variant mt-2 max-w-[90%] text-center leading-relaxed opacity-60">

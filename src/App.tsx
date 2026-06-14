@@ -6,6 +6,7 @@ import { WelcomeScreen } from './components/quiz/WelcomeScreen';
 import { QuizQuestion } from './components/quiz/QuizQuestion';
 import { LoadingScreen } from './components/quiz/LoadingScreen';
 import { DiagnosticReveal } from './components/result/DiagnosticReveal';
+import { SalesPage } from './components/sales/SalesPage';
 
 export default function App() {
   const quiz = useQuiz();
@@ -77,6 +78,7 @@ export default function App() {
           {quiz.isLoadingStep && (
             <LoadingScreen
               key="loading"
+              gender={quiz.answers.gender}
               onComplete={quiz.nextStep}
             />
           )}
@@ -87,7 +89,18 @@ export default function App() {
               profileId={quiz.diagnosedProfile}
               scorePercent={quiz.scorePercent}
               userName={quiz.answers.name}
-              onContinue={() => {}}
+              gender={quiz.answers.gender}
+              onContinue={quiz.goToSales}
+            />
+          )}
+
+          {quiz.isSalesStep && (
+            <SalesPage
+              key="sales"
+              profileId={quiz.diagnosedProfile}
+              userName={quiz.answers.name}
+              gender={quiz.answers.gender}
+              onBack={quiz.prevStep}
             />
           )}
 

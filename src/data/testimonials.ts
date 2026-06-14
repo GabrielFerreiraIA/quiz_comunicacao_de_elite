@@ -4,9 +4,9 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'jordan',
     name: 'Jordan',
-    role: 'Profissional em Processo Seletivo',
+    role: 'Aprovado em Processo Seletivo',
     quote:
-      'O acompanhamento com a Hélia foi essencial para meu desenvolvimento. Com muita paciência e técnicas personalizadas, ela me ajudou a melhorar minha comunicação, articulação e minha autoconfiança. Graças ao seu suporte, consegui me apresentar com segurança e fui aprovado. Foi determinante não só profissionalmente, mas na minha vida social e familiar também.',
+      'Eu estava em um processo seletivo importante, onde teria que defender um caso de estudo. Com muita paciência e técnicas personalizadas, a Hélia me ajudou a melhorar minha comunicação, articulação e até minha autoconfiança ao falar em público. Graças ao seu suporte, consegui me apresentar com segurança e fui aprovado. Foi determinante não só profissionalmente, mas na minha vida social e familiar também.',
     result: 'Aprovado no processo seletivo',
     imageFile: 'Depoimento Helia 3.jpg',
     profiles: ['comunicador_invisivel', 'lider_formacao'],
@@ -90,15 +90,5 @@ export const TESTIMONIALS: Testimonial[] = [
     result: 'Voz condicionada para performance',
     imageFile: 'Depoimento Helia 5.jpg',
     profiles: ['voz_desgasta', 'tecnico_ninguem_ouve'],
-  },
-  {
-    id: 'jordan2',
-    name: 'Jordan',
-    role: 'Liderança Corporativa',
-    quote:
-      'Cada sessão era um passo a mais rumo ao meu objetivo, e ela sempre esteve ao meu lado, ajustando detalhes e me motivando. O trabalho dela foi determinante para essa conquista não só profissional, mas na minha vida social e familiar também. Sou muito grato.',
-    result: 'Transformação profissional e pessoal',
-    imageFile: 'Depoimento Helia 4.jpg',
-    profiles: ['lider_formacao', 'comunicador_invisivel'],
   },
 ];

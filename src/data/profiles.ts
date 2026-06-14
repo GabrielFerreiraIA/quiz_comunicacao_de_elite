@@ -3,10 +3,10 @@ import type { Profile } from '../types/quiz';
 export const PROFILES: Profile[] = [
   {
     id: 'comunicador_invisivel',
-    title: 'O Comunicador Invisível',
-    tagline: 'Você tem autoridade no conteúdo. Falta embalagem na entrega.',
+    title: 'O Comunicador Discreto',
+    tagline: 'Seu conhecimento é grande. Vamos dar a ele o destaque que merece.',
     description:
-      '{name}, você é aquele profissional que dá a melhor ideia da reunião — mas alguém com menos conhecimento a "vende" melhor. Seu problema não é o que você sabe. É como você projeta o que sabe. A boa notícia: isso é técnica, e técnica se aprende.',
+      '{name}, você tem um domínio técnico excelente e ótimas ideias. O desafio é que, às vezes, a sua voz e postura não acompanham a sua segurança interna, fazendo com que outros tomem a frente nas discussões. Ajustando pequenos detalhes na sua projeção, o seu valor profissional ficará evidente para todos.',
     primaryPain: 'Invisibilidade profissional apesar da competência real',
     insights: [
       'Sua voz transmite hesitação antes de você terminar a frase — mesmo quando você tem certeza.',
@@ -56,10 +56,10 @@ export const PROFILES: Profile[] = [
   },
   {
     id: 'tecnico_ninguem_ouve',
-    title: 'O Técnico Que Ninguém Ouve',
-    tagline: 'Conhecimento de expert. Presença vocal de júnior.',
+    title: 'O Técnico Reservado',
+    tagline: 'Domínio de especialista. Falta calibrar a força da sua entrega.',
     description:
-      '{name}, em reuniões e apresentações, você nota que sua voz não carrega o peso do que você sabe. Parece voz de quem pede permissão, não de quem comanda. O seu problema é um descompasso técnico entre o que você domina e como sua voz projeta isso.',
+      '{name}, o seu conhecimento é indiscutível, mas você sente que a sua fala nem sempre ganha a atenção que deveria. Com alguns ajustes simples de dicção e impostação vocal, você poderá apresentar as suas ideias com muito mais peso, segurança e naturalidade.',
     primaryPain: 'Voz e presença não refletem o nível de conhecimento',
     insights: [
       'Sua voz é percebida como mais jovem e menos segura do que seu cargo real.',
@@ -109,10 +109,10 @@ export const PROFILES: Profile[] = [
   },
   {
     id: 'voz_desgasta',
-    title: 'A Voz Que Desgasta',
-    tagline: 'Sua principal ferramenta de trabalho está pedindo socorro.',
+    title: 'A Voz Sobrecarregada',
+    tagline: 'Sua voz é preciosa. Vamos aprender a usá-la sem esforço físico.',
     description:
-      '{name}, sua voz é literalmente o seu instrumento de trabalho — e ela está operando no limite. O desgaste que você sente não é fraqueza: é o sinal claro de uma técnica que precisa ser corrigida com urgência. Cada dia sem ajuste é um dia a mais de desgaste acumulado.',
+      '{name}, você usa muito a sua voz diariamente e é natural sentir fadiga ou cansaço. Esse desgaste é apenas um sinal de que você está fazendo mais força física do que o necessário. Vamos substituir esse esforço por técnicas que protejam a sua prega vocal e tragam conforto.',
     primaryPain: 'Desgaste vocal físico comprometendo saúde e performance',
     insights: [
       'Você perde produtividade real por restrição vocal já nas primeiras horas do dia.',
@@ -162,10 +162,10 @@ export const PROFILES: Profile[] = [
   },
   {
     id: 'lider_formacao',
-    title: 'O Líder Em Formação',
-    tagline: 'O potencial está lá. Falta o método para destravar.',
+    title: 'O Líder em Ascensão',
+    tagline: 'Você já tem a visão. Vamos polir a sua expressão.',
     description:
-      '{name}, você já percebeu que comunicação é uma habilidade, não um dom. Você está no momento exato de inflexão onde técnica gera um salto de carreira real. Com o método certo, sua curva de evolução é exponencial — e você já está com a mentalidade certa para isso.',
+      '{name}, você tem uma mentalidade de crescimento incrível e sabe que a comunicação é a chave para o seu próximo passo profissional. Você está no momento perfeito para refinar a sua presença, eliminar vícios e se comunicar de forma marcante e leve.',
     primaryPain: 'Potencial alto mas falta método específico para destravar',
     insights: [
       'Você sabe que sua comunicação não reflete ainda sua real competência — e isso te incomoda.',

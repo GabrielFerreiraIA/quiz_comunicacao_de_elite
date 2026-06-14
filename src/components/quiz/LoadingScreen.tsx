@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { adjustGender } from '../../utils/gender';
 
 const BG = 'linear-gradient(185deg, #0b0416 0%, #1c0b32 45%, #0b0416 100%)';
 
@@ -60,23 +61,27 @@ function BarPercent({ duration }: { duration: number }) {
 // ─── MAIN COMPONENT ───────────────────────────────────────────────
 interface LoadingScreenProps {
   onComplete: () => void;
+  gender?: string;
 }
 
-export function LoadingScreen({ onComplete }: LoadingScreenProps) {
+export function LoadingScreen({ onComplete, gender }: LoadingScreenProps) {
   const [scriptIdx, setScriptIdx]   = useState(0);
   const [filledBars, setFilledBars] = useState<number[]>([]);
   const [activeBar, setActiveBar]   = useState<number | null>(null);
 
+  // Pure updater — safe under StrictMode double-invocation
   const advance = useCallback(() => {
-    setScriptIdx((prev) => {
-      const next = prev + 1;
-      if (next >= SCRIPT.length) {
-        setTimeout(onComplete, 700);
-        return prev;
-      }
-      return next;
-    });
-  }, [onComplete]);
+    setScriptIdx((prev) => Math.min(prev + 1, SCRIPT.length));
+  }, []);
+
+  // When the script finishes, advance to the result step once.
+  // Cleanup prevents StrictMode from firing onComplete twice (which would
+  // skip the report and jump straight to the sales page).
+  useEffect(() => {
+    if (scriptIdx < SCRIPT.length) return;
+    const t = setTimeout(onComplete, 700);
+    return () => clearTimeout(t);
+  }, [scriptIdx, onComplete]);
 
   // Drive bar steps automatically; question steps wait for user click
   useEffect(() => {
@@ -100,6 +105,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const currentItem     = SCRIPT[scriptIdx] ?? null;
   const showQuestion    = currentItem?.type === 'q';
   const currentQuestion = showQuestion ? QUESTIONS[(currentItem as { type: 'q'; idx: number }).idx] : null;
+  const visionText      = currentQuestion ? adjustGender(currentQuestion.vision, gender) : '';
 
   return (
     <motion.section
@@ -206,7 +212,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                       transition={{ delay: 0.15 }}
                       className="font-editorial italic text-[14px] text-white/60 leading-relaxed"
                     >
-                      {currentQuestion.vision}
+                      {visionText}
                     </motion.p>
                     <motion.p
                       initial={{ opacity: 0 }}

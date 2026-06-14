@@ -41,6 +41,7 @@ export interface Testimonial {
 
 export interface QuizAnswers {
   // Nivelamento
+  gender?: string;
   role?: string;
   age?: string;
   name?: string;

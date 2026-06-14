@@ -1,14 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { Lock, AlertTriangle, TrendingUp, ChevronRight, FileText } from 'lucide-react';
 import { getProfile } from '../../data/profiles';
 import { Testimonials } from './Testimonials';
+import { adjustGender } from '../../utils/gender';
 import type { ProfileId, ProfileGap } from '../../types/quiz';
 
 interface DiagnosticRevealProps {
   profileId: ProfileId;
   scorePercent: number;
   userName?: string;
+  gender?: string;
   onContinue: () => void;
 }
 
@@ -280,9 +282,25 @@ export function DiagnosticReveal({
   profileId,
   scorePercent,
   userName,
+  gender,
   onContinue,
 }: DiagnosticRevealProps) {
-  const profile = getProfile(profileId);
+  const rawProfile = getProfile(profileId);
+  const profile = useMemo(() => {
+    return {
+      ...rawProfile,
+      title: adjustGender(rawProfile.title, gender),
+      tagline: adjustGender(rawProfile.tagline, gender),
+      description: adjustGender(rawProfile.description, gender),
+      gaps: rawProfile.gaps.map((gap) => ({
+        ...gap,
+        title: adjustGender(gap.title, gender),
+        description: adjustGender(gap.description, gender),
+        cost: adjustGender(gap.cost, gender),
+      })) as [ProfileGap, ProfileGap, ProfileGap],
+    };
+  }, [rawProfile, gender]);
+
   const description = profile.description.replace('{name}', userName ?? 'Você');
   const urgency = URGENCY_CONFIG[profile.urgencyLevel];
 

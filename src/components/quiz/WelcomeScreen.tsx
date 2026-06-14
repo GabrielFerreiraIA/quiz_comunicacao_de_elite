@@ -6,7 +6,7 @@ const COVER_HELIA =
 
 const fadeVariants = {
   initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.8, ease: 'easeOut' } },
+  animate: { opacity: 1, transition: { duration: 0.8, ease: 'easeOut' as any } },
   exit: { opacity: 0, transition: { duration: 0.4 } },
 };
 
@@ -17,7 +17,7 @@ interface WelcomeScreenProps {
 const TRUST_ITEMS = [
   { icon: Timer, label: 'Teste Rápido (3 min)' },
   { icon: Lock, label: 'Sigilo Absoluto' },
-  { icon: Brain, label: 'Base Comportamental' },
+  { icon: Brain, label: 'Método Prático e Humano' },
 ];
 
 export function WelcomeScreen({ onStart }: WelcomeScreenProps) {
@@ -38,7 +38,7 @@ export function WelcomeScreen({ onStart }: WelcomeScreenProps) {
         className="mb-5 text-center"
       >
         <p className="font-ui text-[9px] uppercase tracking-[0.4em] text-secondary font-medium">
-          Diagnóstico Gratuito · Posicionamento de Elite
+          Diagnóstico Gratuito · Eleve a sua Presença Profissional
         </p>
       </motion.div>
 
@@ -50,14 +50,14 @@ export function WelcomeScreen({ onStart }: WelcomeScreenProps) {
         className="w-full text-center mb-6"
       >
         <h1 className="font-headline text-[22px] md:text-[26px] text-primary font-semibold leading-tight mb-3">
-          Sua comunicação transmite a sua{' '}
+          A sua comunicação transmite a sua{' '}
           <span className="italic font-editorial text-primary/80">real competência</span>
-          {' '}ou te faz parecer{' '}
-          <span className="italic font-editorial text-secondary">"júnior"?</span>
+          {' '}ou esconde o seu{' '}
+          <span className="italic font-editorial text-secondary">verdadeiro potencial?</span>
         </h1>
         <p className="font-ui text-[10px] text-on-surface-variant max-w-[88%] mx-auto leading-relaxed uppercase tracking-wider font-medium">
-          Faça o teste e descubra em 3 minutos quais ruídos de voz, imagem e postura estão
-          sabotando o seu crescimento corporativo — e qual é o seu Arquétipo de Elite.
+          Faça o teste rápido e descubra em 3 minutos o que na sua voz, postura e imagem pode estar
+          travando a sua evolução profissional — e como destravar o seu perfil de comunicação.
         </p>
       </motion.div>
 
@@ -115,9 +115,7 @@ export function WelcomeScreen({ onStart }: WelcomeScreenProps) {
         transition={{ delay: 0.8 }}
         className="mt-4 font-ui text-[9px] text-on-surface-variant text-center leading-relaxed max-w-[85%]"
       >
-        <strong className="text-primary">Atenção:</strong> apenas{' '}
-        <strong className="text-primary">um diagnóstico por pessoa.</strong>{' '}
-        Se você sair, perderá a sua vez.
+        Este teste foi desenvolvido para ser feito uma única vez. Aproveite o momento para focar nas suas respostas.
       </motion.p>
     </motion.section>
   );
