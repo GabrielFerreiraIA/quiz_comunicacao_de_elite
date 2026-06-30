@@ -175,6 +175,7 @@ export function SalesPage({ profileId, gender, onBack }: SalesPageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [tIdx, setTIdx] = useState(0);
   const [showBar, setShowBar] = useState(false);
+  const [zoomedImage, setZoomedImage] = useState<string | null>(null);
   const t = TESTIMONIALS[tIdx];
   const checkout = getCheckoutUrl(profileId ?? undefined);
 
@@ -198,10 +199,18 @@ export function SalesPage({ profileId, gender, onBack }: SalesPageProps) {
   }, [gender]);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => setShowBar(window.scrollY > 680);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  const isMale = gender === 'homem';
+  const beforeImg = isMale ? '/sales/antes-homem.png' : '/sales/antes-mulher.png';
+  const afterImg = isMale ? '/sales/depois-homem.png' : '/sales/depois-mulher.png';
 
   return (
     <motion.section
@@ -233,9 +242,27 @@ export function SalesPage({ profileId, gender, onBack }: SalesPageProps) {
 
           {/* Before/After image pair com seta central */}
           <div className="relative grid grid-cols-2 gap-2.5 mb-3">
-            <ImagePlaceholder ratio="3 / 4" label="Imagem — HOJE" prompt="profissional inseguro, postura encolhida, expressão hesitante em reunião, tom realista, iluminação fria" />
-            <ImagePlaceholder ratio="3 / 4" label="Imagem — DEPOIS" prompt="o mesmo profissional confiante, postura ereta, presença magnética, terno elegante, luz quente dourada" />
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-secondary text-white flex items-center justify-center shadow-lg shadow-secondary/40 ring-4 ring-surface">
+            <div className="relative rounded-2xl overflow-hidden shadow-md border border-outline-variant bg-surface-container-low aspect-[3/4]">
+              <img
+                src={beforeImg}
+                alt="Hoje"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-2 left-2 bg-black/50 backdrop-blur-sm text-white px-2 py-0.5 rounded-md font-ui text-[9px] uppercase tracking-wider font-semibold">
+                Hoje
+              </div>
+            </div>
+            <div className="relative rounded-2xl overflow-hidden shadow-md border border-outline-variant bg-surface-container-low aspect-[3/4]">
+              <img
+                src={afterImg}
+                alt="Depois"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-2 right-2 bg-secondary text-white px-2 py-0.5 rounded-md font-ui text-[9px] uppercase tracking-wider font-semibold">
+                Depois
+              </div>
+            </div>
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-secondary text-white flex items-center justify-center shadow-lg shadow-secondary/40 ring-4 ring-surface z-10">
               <ArrowRight size={16} strokeWidth={2.5} />
             </div>
           </div>
@@ -331,8 +358,12 @@ export function SalesPage({ profileId, gender, onBack }: SalesPageProps) {
           Não é mais um curso de 50 horas. É um guia de bolso interativo — com ferramentas copia-e-cola, checklists e exercícios de 5 minutos para consultar antes de cada reunião.
         </p>
       </motion.div>
-      <motion.div variants={fadeIn} initial="initial" whileInView="whileInView" viewport={vp} transition={{ duration: 0.5, ease: 'easeOut' }} className="mb-14">
-        <ImagePlaceholder ratio="16 / 10" label="Mockup do app (telas reais)" prompt="mockup de celular elegante mostrando 3 telas do app de comunicação, fundo creme premium, dourado, estilo iOS minimalista" />
+      <motion.div variants={fadeIn} initial="initial" whileInView="whileInView" viewport={vp} transition={{ duration: 0.5, ease: 'easeOut' }} className="mb-14 overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-md">
+        <img
+          src="/sales/mockup-app.png"
+          alt="Mockup do App Presença Magnética"
+          className="w-full h-auto object-cover aspect-square"
+        />
       </motion.div>
 
       {/* ═══════════ 5. OS 5 PILARES ═══════════ */}
@@ -400,7 +431,13 @@ export function SalesPage({ profileId, gender, onBack }: SalesPageProps) {
           <p className="font-ui text-[11px] text-white/75 leading-relaxed mb-4">
             Comandos prontos para colar sua foto no ChatGPT e receber uma análise completa de estilo, cores e o que sua imagem comunica — como uma consultoria profissional, em segundos.
           </p>
-          <ImagePlaceholder ratio="16 / 9" label="Capa do bônus de IA" prompt="capa premium 'Biblioteca de Prompts de IA', estética dourada e roxa, ícone de IA, elegante" className="border-white/30 bg-white/5" />
+          <div className="relative w-full aspect-square overflow-hidden rounded-2xl border border-white/20 bg-white/5 shadow-md">
+            <img
+              src="/sales/mockup-prompts.png"
+              alt="Biblioteca de Prompts de IA"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
       </motion.div>
 
@@ -446,7 +483,13 @@ export function SalesPage({ profileId, gender, onBack }: SalesPageProps) {
 
       {/* ═══════════ 10. AUTORIDADE (Hélia) ═══════════ */}
       <motion.div variants={fadeIn} initial="initial" whileInView="whileInView" viewport={vp} transition={{ duration: 0.5, ease: 'easeOut' }} className="bg-surface-container-lowest rounded-3xl border border-outline-variant overflow-hidden shadow-md mb-14">
-        <ImagePlaceholder ratio="4 / 3" label="Foto da Hélia (profissional)" prompt="retrato profissional de mulher mentora de comunicação, sorriso confiante, fundo neutro elegante, luz suave dourada" className="rounded-none border-0 border-b-2" />
+        <div className="relative w-full aspect-square bg-surface-container-low overflow-hidden border-b border-outline-variant">
+          <img
+            src="/sales/imagem-helia.jpg"
+            alt="Hélia Gonçalves"
+            className="w-full h-full object-cover"
+          />
+        </div>
         <div className="p-5">
           <p className="font-ui text-[10px] uppercase tracking-[0.22em] text-secondary mb-1 font-semibold">Quem te guia</p>
           <h3 className="font-headline text-[20px] font-bold text-primary mb-1">Hélia Gonçalves</h3>
@@ -631,19 +674,19 @@ export function SalesPage({ profileId, gender, onBack }: SalesPageProps) {
           {TESTIMONIALS.filter((tt) => tt.imageFile).map((tt) => {
             const src = encodeURI(`/testimonials/${tt.imageFile}`);
             return (
-              <a
+              <motion.div
                 key={tt.id}
-                href={src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="snap-center shrink-0 w-[156px] rounded-2xl overflow-hidden border border-outline-variant shadow-sm hover:shadow-md transition-shadow bg-surface-container-lowest cursor-pointer"
+                onClick={() => setZoomedImage(src)}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="snap-center shrink-0 w-[156px] rounded-2xl overflow-hidden border border-outline-variant shadow-sm hover:shadow-md transition-shadow bg-surface-container-lowest cursor-pointer select-none"
               >
-                <img src={src} alt={`Depoimento real de ${tt.name}`} loading="lazy" className="w-full h-[250px] object-cover object-top" />
+                <img src={src} alt={`Depoimento real de ${tt.name}`} loading="lazy" className="w-full h-[250px] object-cover object-top pointer-events-none" />
                 <div className="px-3 py-2.5 border-t border-outline-variant">
                   <p className="font-ui text-[11px] font-semibold text-primary truncate">{tt.name}</p>
                   <p className="font-ui text-[9px] text-secondary truncate">{tt.result}</p>
                 </div>
-              </a>
+              </motion.div>
             );
           })}
         </div>
@@ -725,6 +768,44 @@ export function SalesPage({ profileId, gender, onBack }: SalesPageProps) {
                 Quero acesso <ArrowRight size={13} />
               </span>
             </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Lightbox / Zoom Modal */}
+      <AnimatePresence>
+        {zoomedImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setZoomedImage(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 cursor-zoom-out"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-[90%] max-h-[85vh] rounded-3xl overflow-hidden bg-surface border border-outline-variant shadow-2xl flex flex-col items-center justify-center"
+            >
+              <button
+                onClick={() => setZoomedImage(null)}
+                className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm active:scale-95 transition-all cursor-pointer border-0"
+                aria-label="Fechar"
+              >
+                <X size={18} />
+              </button>
+              <img
+                src={zoomedImage}
+                alt="Depoimento ampliado"
+                className="w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-t-3xl"
+              />
+              <div className="w-full p-4 bg-surface text-center border-t border-outline-variant">
+                <p className="font-ui text-[11px] text-on-surface-variant font-medium">Toque fora ou no X para voltar</p>
+              </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
