@@ -3,7 +3,7 @@ import { ArrowRight, ShieldCheck, Lock, Zap } from 'lucide-react';
 import type { ProfileId } from '../../types/quiz';
 
 // Substitua pela URL real do checkout
-export const CHECKOUT_URL = 'https://checkout.exemplo.com.br/app-comunicacao-magnetica';
+export const CHECKOUT_URL = 'https://pay.kiwify.com.br/bHP5O2A';
 
 export function getCheckoutUrl(profileId?: ProfileId) {
   return profileId ? `${CHECKOUT_URL}?perfil=${profileId}` : CHECKOUT_URL;
